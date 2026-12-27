@@ -249,6 +249,14 @@
         <div class="text-end mb-2"><span class="badge rounded-pill badge-soft-info px-3 py-1" id="badgeStatusKelas">-</span></div>
         <div id="listSiswaContainer"></div>
         <button id="btnSimpanSiswa" class="btn btn-success btn-lg w-100 mt-3 shadow" onclick="kirimPresensiSiswa()"><i class="bi bi-check2-circle me-1"></i>Simpan Presensi Siswa</button>
+        <div id="boxPerbaikanSiswa" class="app-card p-3 mt-3 border-warning d-none">
+          <div class="fw-bold text-warning-emphasis mb-1"><i class="bi bi-lock-fill me-1"></i>Presensi Sudah Diinput & Terkunci</div>
+          <div id="infoPerbaikanSiswa" class="small text-muted mb-2"></div>
+          <div id="formPerbaikanSiswa">
+            <input type="text" id="alasanPerbaikan" class="form-control form-control-sm mb-2" placeholder="Tulis alasan kesalahan input (wajib diisi)...">
+            <button id="btnAjukanPerbaikan" class="btn btn-warning w-100 fw-bold" onclick="kirimPerbaikanPresensi()"><i class="bi bi-send-check me-1"></i>Ajukan Perbaikan ke Kepala Sekolah</button>
+          </div>
+        </div>
       </div>
 
       <!-- PANEL 3: KEPSEK PANTAU & CETAK -->
@@ -267,6 +275,10 @@
           <div class="col-6 col-md-3"><div class="kpi-tile bg-kpi-rose"><div class="kpi-num" id="ksKpiBelum">0</div><div class="kpi-lbl">Kls Blm Absen</div><i class="bi bi-exclamation-circle-fill kpi-bg"></i></div></div>
         </div>
         <div class="app-card p-3 mb-3"><div class="section-title text-theme"><i class="bi bi-check2-square"></i>Persetujuan Izin Guru</div><div class="table-responsive"><table class="table table-modern"><thead><tr><th>Tgl</th><th>Guru</th><th>Jenis & Ket</th><th>Bukti</th><th>Aksi</th></tr></thead><tbody id="tblIzinGuru"></tbody></table></div></div>
+        <div class="app-card p-3 mb-3">
+          <div class="section-title text-warning-emphasis"><i class="bi bi-pencil-square"></i>Persetujuan Perbaikan Presensi Siswa</div>
+          <div class="table-responsive"><table class="table table-modern"><thead><tr><th>Tgl</th><th>Kelas</th><th>Guru</th><th>Data Baru & Alasan</th><th>Aksi</th></tr></thead><tbody id="tblPerbaikanPresensi"></tbody></table></div>
+        </div>
         <div class="app-card p-3 mb-3"><div class="section-title"><i class="bi bi-clock-fill text-success"></i>Kehadiran Pegawai Hari Acuan</div><div class="table-responsive"><table class="table table-modern"><thead><tr><th>Nama</th><th>Masuk</th><th>Pulang</th><th>Foto</th></tr></thead><tbody id="tblPegawaiHari"></tbody></table></div></div>
         <div class="app-card p-3 mb-3"><div class="section-title"><i class="bi bi-journal-check text-theme"></i>Rekap Pegawai <span class="badge badge-soft-info ms-1" id="lblPeriodeKepsek"></span></div><div class="table-responsive"><table class="table table-modern"><thead><tr><th>Nama</th><th>Hadir</th><th>Telat</th><th>Plg Cepat</th><th>Izin</th><th>Sakit</th><th>DL</th></tr></thead><tbody id="tblRekapPegawai"></tbody></table></div></div>
         <div id="boxBelumAbsen" class="alert alert-warning rounded-4 py-2 small mb-3"></div>
@@ -296,6 +308,33 @@
           </div>
         </div>
         <div class="app-card p-3 mb-3"><div class="section-title"><i class="bi bi-person-gear text-theme"></i>Guru Kelas Utama & Reset Perangkat</div><div class="table-responsive"><table class="table table-modern"><thead><tr><th>Nama Guru</th><th>Kelas</th><th>Aksi</th></tr></thead><tbody id="tblSetGuruKelas"></tbody></table></div></div>
+        <div class="app-card p-3 mb-3">
+          <div class="section-title text-theme"><i class="bi bi-trophy-fill text-success"></i>Jadwal Input Presensi Guru Olahraga (2 Guru / Kelas Paralel)</div>
+          <div class="row g-3">
+            <div class="col-md-6"><div class="border rounded-4 p-3 bg-light h-100">
+              <div class="fw-bold small mb-2 text-primary">Guru Olahraga 1 (Paralel 1)</div>
+              <select id="orGuru1" class="form-select form-select-sm mb-2"></select>
+              <select id="orHari1" class="form-select form-select-sm mb-2" onchange="pilihHariOlahraga(1)">
+                <option value="SENIN">Senin</option><option value="SELASA">Selasa</option><option value="RABU">Rabu</option>
+                <option value="KAMIS">Kamis</option><option value="JUMAT">Jumat</option><option value="SABTU">Sabtu</option>
+              </select>
+              <div id="orKelasBox1" class="d-flex flex-wrap gap-2 mb-2"></div>
+              <button type="button" class="btn btn-primary btn-sm w-100 mb-2" onclick="kirimJadwalOlahraga(1)"><i class="bi bi-save me-1"></i>Simpan Jadwal Guru 1</button>
+              <div id="listOr1" class="small"></div>
+            </div></div>
+            <div class="col-md-6"><div class="border rounded-4 p-3 bg-light h-100">
+              <div class="fw-bold small mb-2 text-success">Guru Olahraga 2 (Paralel 2)</div>
+              <select id="orGuru2" class="form-select form-select-sm mb-2"></select>
+              <select id="orHari2" class="form-select form-select-sm mb-2" onchange="pilihHariOlahraga(2)">
+                <option value="SENIN">Senin</option><option value="SELASA">Selasa</option><option value="RABU">Rabu</option>
+                <option value="KAMIS">Kamis</option><option value="JUMAT">Jumat</option><option value="SABTU">Sabtu</option>
+              </select>
+              <div id="orKelasBox2" class="d-flex flex-wrap gap-2 mb-2"></div>
+              <button type="button" class="btn btn-success btn-sm w-100 mb-2" onclick="kirimJadwalOlahraga(2)"><i class="bi bi-save me-1"></i>Simpan Jadwal Guru 2</button>
+              <div id="listOr2" class="small"></div>
+            </div></div>
+          </div>
+        </div>
         <div class="app-card p-3 mb-3"><div class="section-title"><i class="bi bi-calendar2-week-fill text-warning"></i>Delegasi Guru Piket (1 Hari)</div><select id="piketGuru" class="form-select form-select-sm mb-2"></select><div id="piketKelasBox" class="d-flex flex-wrap gap-2 mb-3"></div><button class="btn btn-grad w-100" onclick="kirimDelegasiPiket()"><i class="bi bi-person-plus-fill me-1"></i>Berikan Akses Piket Hari Ini</button></div>
         <div class="app-card p-3"><div class="section-title"><i class="bi bi-list-check text-success"></i>Delegasi Piket Aktif</div><div class="table-responsive"><table class="table table-modern"><thead><tr><th>Guru Piket</th><th>Kelas</th><th>Waktu</th><th>Aksi</th></tr></thead><tbody id="tblPiketAktif"></tbody></table></div></div>
       </div>
