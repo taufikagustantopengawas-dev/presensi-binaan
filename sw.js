@@ -1,4 +1,4 @@
-const CACHE_NAME = 'presensi-pwa-v4';
+const CACHE_NAME = 'presensi-pwa-v5';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./', './index.html', './manifest.json'])));
   self.skipWaiting();
