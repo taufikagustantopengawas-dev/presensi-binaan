@@ -516,7 +516,7 @@ async function callApi(url, action, payload = {}) {
 function getDeviceInfo() {
   let devId = localStorage.getItem('PRESENSI_DEV_ID');
   if (!devId) { devId = 'DEV-' + Math.random().toString(36).substring(2,10).toUpperCase() + '-' + Date.now().toString(36).toUpperCase(); localStorage.setItem('PRESENSI_DEV_ID', devId); }
-  return { devId, devType: (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || return { devId, devType: /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ? 'MOBILE' : 'PC' };) ? 'MOBILE' : 'PC' };
+  return { devId, devType: /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ? 'MOBILE' : 'PC' };) ? 'MOBILE' : 'PC' };
 }
 
 window.onload = async () => {
