@@ -398,7 +398,7 @@
 <div id="printArea" class="print-only p-3"></div>
 
 <script>
-const PENGAWAS_API_URL = 'https://script.google.com/macros/s/AKfycbx6SFWj6ikMT22VwNHG2P00NZQV0d73mDF0lkRHYW3kDG3ZAvJb5nSsaqc_Rkm4l_Ra/exec';
+const PENGAWAS_API_URL = 'https://script.google.com/macros/s/AKfycbydKystwszaLw3zWtynrckZ9s0vhShnyyw3Kx4-PMvpJ3eoFCkPQQsfKZU9CfVRztVD/exec';
 const DEFAULT_TEMA = { appName:'Presensi Binaan', appSubtitle:'Sistem Terpadu Sekolah', kopCetak:'', c1:'#1e3a8a', c2:'#2563eb', c3:'#0ea5e9', bgSoft:'#f1f5f9', fontSize:'14', radius:'18', bgOverlay:45, bgBlur:0, bgVer:'' };
 let TEMA = { ...DEFAULT_TEMA };
 try { const c = JSON.parse(localStorage.getItem('PRESENSI_TEMA')); if (c) TEMA = { ...DEFAULT_TEMA, ...c }; } catch(e) {}
